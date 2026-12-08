@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laurin Heiler · AI Portfolio</title>
+  <meta name="description" content="Projects built and tested with AI: accounting automation, audit cases, AI research replications and AI tools.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">AI Portfolio · University of Southern Denmark</p>
+      <h1>Laurin Heiler</h1>
+      <p class="lede">
+        I use AI to build tools for accounting and business, and I test where AI goes wrong.
+        This portfolio collects my projects from <em>AI in Accounting and Business</em>:
+        apps, agent workflows, audit cases and replications of current AI research.
+      </p>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="themes" aria-label="What runs through the work">
+      <div>
+        <h2>Build</h2>
+        <p>Working tools: web apps, Streamlit apps and agent workflows driven by <code>AGENTS.md</code> and skills.</p>
+      </div>
+      <div>
+        <h2>Check</h2>
+        <p>Every AI result is checked against ground truth, control totals or a second method before I trust it.</p>
+      </div>
+      <div>
+        <h2>Question</h2>
+        <p>Replications of research on sycophancy, honest reporting and “trendslop”, with my own moderator tests.</p>
+      </div>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Filter projects"></nav>
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Built with AI assistance and hosted on GitHub Pages. Updated <span id="updated"></span>.</p>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
