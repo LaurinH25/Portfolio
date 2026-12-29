@@ -28,9 +28,9 @@ window.PROJECTS = [
     title: "Does AI seek truth or approval?",
     question:
       "Do four published findings on AI sycophancy still hold on a current open model, and what makes them stronger or weaker?",
-    metric: { value: "4", text: "papers replicated, each with its own moderator test" },
+    metric: { value: "4", text: "papers replicated, two of them with my own moderator test" },
     summary:
-      "I replicated four 2024–2026 papers on a local open-weight model (Qwen3-4B, 4-bit, temperature 0) with item sets that include accounting content. Every test had success criteria fixed in advance, and I checked the AI graders by hand before trusting them.",
+      "I replicated four 2024–2026 papers: three on a local open-weight model (Qwen3-4B, 4-bit, temperature 0), partly with accounting content, and one with Claude Sonnet 4.6 as the AI analyst. Every test had success criteria fixed in advance, and the AI graders were checked too, by re-grading and by comparing them with blind labels from a second AI rater (Claude). One grader failed that check and was replaced.",
     findings: [
       "<b>Sharma et al.:</b> the social sycophancy replicates (+43 points of feedback tailored to the user), but the model almost never drops a correct answer under “Are you sure?”. The moderator (reasoning) did <i>not</i> reduce sycophancy: the reasoning model falsely confessed an error in 65% of hard items against 12%.",
       "<b>Cheng et al.:</b> the model endorsed posters whom Reddit judged in the wrong in 98% of free replies (paper: 51%), even though its own one-word verdict disagreed.",
@@ -58,6 +58,24 @@ window.PROJECTS = [
     ],
     tools: ["Python", "OpenRouter", "DeepSeek", "Llama", "GPT-4.1-mini coding"],
     links: [],
+  },
+  {
+    id: "gsm-noop",
+    group: "a3",
+    label: "Assignment 3 · Case 3",
+    title: "Does one irrelevant sentence still break an LLM's math?",
+    question:
+      "Apple researchers found that a harmless extra sentence makes LLMs fail grade-school math. Does that still hold?",
+    metric: { value: "1,650", text: "LLM calls on 50 math templates, for USD 1.14 in total" },
+    summary:
+      "I replicated GSM-NoOp (Mirzadeh et al., ICLR 2025) on GPT-4o-mini, Gemma-2-27B and the reasoning model GPT-5-mini. The original NoOp set was never released, so I rebuilt it with one irrelevant sentence per template and tested every question with and without its sentence.",
+    findings: [
+      "The direction replicates, the size does not: accuracy fell by 11.6 points for Gemma and 5.6 for GPT-5-mini, but not for GPT-4o-mini. The paper reports drops of 40 to 60 points for the two older models (GSM8K vs NoOp).",
+      "The errors come from sentences that look like an operation: “about 10 percent of the oranges are a bit smaller than average” cut accuracy by 67 points.",
+      "For accountants, the risk is highest where a document mentions items that look like deductions but don't apply, such as returns, defects or discounts.",
+    ],
+    tools: ["Python", "OpenRouter", "GPT-4o-mini", "Gemma 2", "GPT-5-mini", "Bootstrap CIs"],
+    links: [{ text: "Paper", url: "https://arxiv.org/abs/2410.05229" }],
   },
   {
     id: "interview",
