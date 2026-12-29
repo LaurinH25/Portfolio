@@ -49,12 +49,12 @@ window.PROJECTS = [
       "Do LLMs recommend the modern-sounding strategy even when the facts say the traditional one is right?",
     metric: { value: "3,544", text: "LLM calls on 22 twin scenarios, for USD 0.91 in total" },
     summary:
-      "I replicated the HBR “trendslop” study with a cleaner design: twin scenarios that are identical except for the facts deciding the answer. I then extended it to management accounting, comparing rolling forecasts vs fixed budget, ABC vs traditional costing, balanced scorecard vs financial KPIs, and AI forecasting vs analyst judgement.",
+      "I replicated the HBR “trendslop” study with a different design: twin scenarios, drafted with Claude, that keep the company and options the same and change only the decisive facts. I then extended it to management accounting, comparing rolling forecasts vs fixed budget, ABC vs traditional costing, balanced scorecard vs financial KPIs, and AI forecasting vs analyst judgement.",
     findings: [
       "Without context, both models chose the modern option in 92–100% of management accounting cases.",
-      "In strategy, clear facts beat the bias: the models followed them in 98–100% of cases, so the paper's asymmetry did not replicate with clear-cut scenarios.",
-      "In management accounting, trendslop grows as evidence weakens: with weak facts favouring a fixed budget, the models chose it in only 50% and 25% of cases.",
-      "The bias acts as a tie-breaker, not an override. It returns exactly when the evidence is mixed, which is when managers ask for advice.",
+      "In strategy, clear facts beat the bias: the models followed them in 98–100% of cases, so the paper's asymmetry did not replicate there.",
+      "In management accounting, trendslop appeared only in budgeting: when the facts favoured a fixed budget, the models chose it in 71% and 58% of cases with strong facts, and in 50% and 25% with weak facts. Without budgeting, the gap is zero.",
+      "This suggests the default acts more like a tie-breaker than an override. But the effect rests on two budgeting scenario pairs, some of which may be ambiguous, so it needs a larger test.",
     ],
     tools: ["Python", "OpenRouter", "DeepSeek", "Llama", "GPT-4.1-mini coding"],
     links: [],
